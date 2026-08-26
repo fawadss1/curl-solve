@@ -1,0 +1,104 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "curl-solve"
+version = "0.1.0"
+description = "Challenge-aware HTTP sessions on curl_cffi. Detect anti-bot challenges, persist cookies, and run pluggable solvers — a lightweight middle tier between impersonated HTTP and a real browser."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Fawad Ali", email = "fawadstar6@gmail.com" }
+]
+requires-python = ">=3.11"
+
+dependencies = [
+    "curl_cffi>=0.16.1",
+]
+
+keywords = [
+    "curl",
+    "curl_cffi",
+    "curl-impersonate",
+    "http",
+    "http2",
+    "http3",
+    "tls",
+    "tls fingerprint",
+    "browser impersonation",
+    "browser fingerprint",
+    "fingerprint",
+    "session",
+    "cookies",
+    "challenge",
+    "challenge solver",
+    "js challenge",
+    "anti-bot",
+    "anti-detection",
+    "bot detection",
+    "cloudflare",
+    "turnstile",
+    "akamai",
+    "datadome",
+    "web scraping",
+    "crawler",
+    "stealth",
+    "stealth http",
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Security",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3 :: Only",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.15.13",
+    "mypy>=2.1.0",
+    "pytest>=9.0.3",
+]
+
+[project.urls]
+Repository = "https://github.com/fawadss1/curl-solve"
+Issues = "https://github.com/fawadss1/curl-solve/issues"
+Changelog = "https://github.com/fawadss1/curl-solve/blob/master/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["curl_solve*"]
+exclude = ["tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+exclude = ["CHANGELOG.md", "README.md"]
+
+[tool.mypy]
+ignore_missing_imports = true
+no_site_packages = true
