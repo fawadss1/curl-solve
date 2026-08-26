@@ -9,15 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
-
-* **`persist_cookies`**
-  Session and per-request flag (default `True` = send the jar again). When
-  `False`, the jar is cleared before the request so old cookies are not
-  sent; this response's `Set-Cookie` still lands on `session.cookies`.
-  Solver cookies are not merged. A per-request `False` on a persisting
-  session restores the previous jar afterward.
-
 ---
 
 ## [0.1.0] - 2026-08-26
@@ -31,6 +22,13 @@ Initial release: challenge-aware HTTP sessions on `curl_cffi`.
   (optional HTTP/3), proxy, DNS overrides (`CURLOPT_RESOLVE`), and
   detect → solver → retry. Methods: `get`, `post`, `put`, `patch`,
   `delete`, `head`, `options`, `request`.
+
+* **`persist_cookies`**
+  Session and per-request flag (default `True` = send the jar again). When
+  `False`, the jar is cleared before the request so old cookies are not
+  sent; this response's `Set-Cookie` still lands on `session.cookies`.
+  Solver cookies are not merged. A per-request `False` on a persisting
+  session restores the previous jar afterward.
 
 * **Challenge detection**
   `detect()` classifies responses as `none`, `cloudflare_iuam`,
